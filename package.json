@@ -83,7 +83,7 @@
   },
   "devDependencies": {
     "@babel/core": "7.29.13",
-    "@babel/preset-env": "7.29.14",
+    "@babel/preset-env": "8.1.5",
     "@babel/preset-typescript": "7.29.7",
     "@jest/globals": "30.5.2",
     "@types/chrome": "0.3.10",

@@ -10,7 +10,7 @@ const config = {
   transform: {
     "^.+\\.[jt]sx?$": "babel-jest",
   },
-  transformIgnorePatterns: ["/node_modules/(?!@scure/base/|@noble/hashes/|is-stream/)"],
+  transformIgnorePatterns: ["/node_modules/(?!@scure/base/|@noble/hashes/|is-stream/|uuid/)"],
   moduleFileExtensions: ["ts", "js"],
   setupFiles: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {

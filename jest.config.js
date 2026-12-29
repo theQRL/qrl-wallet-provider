@@ -8,8 +8,9 @@ const config = {
   coverageDirectory: "coverage",
   coverageProvider: "v8",
   transform: {
-    "^.+\\.tsx?$": "babel-jest",
+    "^.+\\.[jt]sx?$": "babel-jest",
   },
+  transformIgnorePatterns: ["/node_modules/(?!@scure/base/)"],
   moduleFileExtensions: ["ts", "js"],
   setupFiles: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {

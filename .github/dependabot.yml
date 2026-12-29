@@ -10,6 +10,8 @@ updates:
     ignore:
       - dependency-name: "@babel/*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "extension-port-stream"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: "development"

@@ -1,4 +1,4 @@
-import { duplex as isDuplex } from "is-stream";
+import { isDuplexStream } from "is-stream";
 import type { Duplex } from "readable-stream";
 import { pipeline } from "readable-stream";
 import type { JsonRpcMiddleware } from "../json-rpc-engine";
@@ -60,7 +60,7 @@ export abstract class AbstractStreamProvider extends BaseProvider {
   ) {
     super({ logger, maxEventListeners, rpcMiddleware });
 
-    if (!isDuplex(connectionStream)) {
+    if (!isDuplexStream(connectionStream)) {
       throw new Error(messages.errors.invalidDuplexStream());
     }
 

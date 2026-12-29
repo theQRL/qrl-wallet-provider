@@ -55,7 +55,7 @@
   },
   "scripts": {
     "test": "jest",
-    "build": "tsc && vite build",
+    "build": "node ./node_modules/typescript/bin/tsc && vite build",
     "prepublishOnly": "npm run build"
   },
   "engines": {

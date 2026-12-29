@@ -4,6 +4,8 @@
 
 The Ethereum-style provider object announced by the [QRL Web3 Wallet](https://github.com/theQRL/qrl-web3-wallet), based on EIP-6963. This facilitates the connection and communication between the QRL wallet extension and dApps.
 
+Requires Node.js 20.19 or later when used in Node.js.
+
 > **Important!** QRL Wallet Provider is derived from MetaMask repositories ([`json-rpc-engine`](https://github.com/MetaMask/json-rpc-engine), [`json-rpc-middleware-stream`](https://github.com/MetaMask/json-rpc-middleware-stream), [`object-multiplex`](https://github.com/MetaMask/object-multiplex), [`post-message-stream`](https://github.com/MetaMask/post-message-stream), [`providers`](https://github.com/MetaMask/providers), [`rpc-errors`](https://github.com/MetaMask/rpc-errors), [`safe-event-emitter`](https://github.com/MetaMask/safe-event-emitter), [`superstruct`](https://github.com/MetaMask/superstruct), [`utils`](https://github.com/MetaMask/utils)). Each sub-module's original license is preserved alongside the code under `src/<module>/LICENSE`.
 
 ## :keyboard: Usage

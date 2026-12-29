@@ -1,4 +1,4 @@
-import { duplex as isDuplex } from "is-stream";
+import { isDuplexStream } from "is-stream";
 import type { Duplex } from "readable-stream";
 import { pipeline } from "readable-stream";
 import type { JsonRpcMiddleware } from "../json-rpc-engine";
@@ -28,6 +28,24 @@ export type JsonRpcConnection = {
   middleware: JsonRpcMiddleware<JsonRpcParams, Json>;
   stream: Duplex;
 };
+
+// readable-stream 3 duplexes lack the public object-mode fields checked by is-stream 4.
+function isLegacyDuplexStream(stream: unknown): boolean {
+  if (stream === null || typeof stream !== "object") {
+    return false;
+  }
+
+  const candidate = stream as Record<string, unknown>;
+  return (
+    typeof candidate.pipe === "function" &&
+    candidate.writable !== false &&
+    typeof candidate._write === "function" &&
+    typeof candidate._writableState === "object" &&
+    candidate.readable !== false &&
+    typeof candidate._read === "function" &&
+    typeof candidate._readableState === "object"
+  );
+}
 
 /**
  * An abstract EIP-1193 provider wired to some duplex stream via a
@@ -60,7 +78,10 @@ export abstract class AbstractStreamProvider extends BaseProvider {
   ) {
     super({ logger, maxEventListeners, rpcMiddleware });
 
-    if (!isDuplex(connectionStream)) {
+    if (
+      !isDuplexStream(connectionStream) &&
+      !isLegacyDuplexStream(connectionStream)
+    ) {
       throw new Error(messages.errors.invalidDuplexStream());
     }
 

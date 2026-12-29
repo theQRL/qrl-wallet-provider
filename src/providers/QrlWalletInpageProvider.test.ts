@@ -1,4 +1,5 @@
 import { QRL_WALLET_PROVIDER_NAME } from "@/constants/providerConstants";
+import { Duplex as LegacyDuplex } from "readable-stream3";
 import type { JsonRpcRequest } from "../utils";
 
 import messages from "./messages";
@@ -635,6 +636,18 @@ describe("QrlWalletInpageProvider: RPC", () => {
   });
 
   describe("constructor", () => {
+    it("accepts a readable-stream 3 duplex", () => {
+      const stream = new LegacyDuplex({
+        objectMode: true,
+        read() {},
+        write(_chunk, _encoding, callback) {
+          callback();
+        },
+      });
+
+      expect(() => new QrlWalletInpageProvider(stream as any)).not.toThrow();
+    });
+
     it("succeeds if stream is provided", () => {
       expect(
         () => new QrlWalletInpageProvider(new MockConnectionStream())
